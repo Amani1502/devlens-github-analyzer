@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevLens – GitHub Profile Analyzer</title>
+<meta name="description" content="Analyze any GitHub profile: languages, stars, repo activity and head-to-head comparison.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">🔍 Dev<b>Lens</b></a>
+  <form class="search" id="searchForm" autocomplete="off">
+    <input id="userInput" placeholder="Enter a GitHub username…" aria-label="GitHub username" maxlength="39" required>
+    <button class="btn" type="submit">Analyze</button>
+  </form>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">🌓</button>
+</header>
+
+<main class="wrap">
+  <!-- welcome -->
+  <section id="welcome" class="welcome">
+    <h1>See the story behind any <span>GitHub profile</span>.</h1>
+    <p>Languages, stars, repo activity and more – drawn live from the GitHub API. No sign-in, no API key.</p>
+    <div class="examples">Try: <button data-ex="torvalds">torvalds</button><button data-ex="gaearon">gaearon</button><button data-ex="sindresorhus">sindresorhus</button><button data-ex="octocat">octocat</button></div>
+    <div class="recent" id="recent" hidden><span>Recent:</span><div id="recentList"></div></div>
+  </section>
+
+  <div id="message" class="message" hidden role="alert"></div>
+  <div id="loading" class="loading" hidden><i></i><i></i><i></i> Fetching profile…</div>
+
+  <!-- results -->
+  <section id="result" hidden>
+    <div class="profile card" id="profile"></div>
+    <div class="stats" id="stats"></div>
+
+    <div class="grid2">
+      <div class="card"><h2>Languages <small>by number of repos</small></h2>
+        <div class="donut-wrap"><canvas id="donut" width="260" height="260"></canvas><ul class="legend" id="legend"></ul></div></div>
+      <div class="card"><h2>Repos created per year</h2><canvas id="bars" width="520" height="260"></canvas></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h2>⭐ Top repositories</h2><ol class="top-repos" id="topRepos"></ol></div>
+      <div class="card"><h2>Profile strength</h2><div id="strength"></div>
+        <h2 class="mt">Compare with another developer</h2>
+        <form class="cmp-form" id="cmpForm"><input id="cmpInput" placeholder="Second username" maxlength="39" required><button class="btn alt" type="submit">Compare</button></form>
+        <div id="cmpOut"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="repo-head"><h2>All repositories <small id="repoCount"></small></h2>
+        <div class="controls">
+          <input id="repoSearch" placeholder="Search repos…" aria-label="Search repositories">
+          <select id="langFilter" aria-label="Filter by language"><option value="">All languages</option></select>
+          <select id="sortBy" aria-label="Sort"><option value="stars">Most stars</option><option value="updated">Recently updated</option><option value="forks">Most forks</option><option value="name">Name A–Z</option></select>
+          <label class="check"><input type="checkbox" id="hideForks" checked> Hide forks</label>
+        </div></div>
+      <div class="repo-grid" id="repoGrid"></div>
+      <button class="btn alt block" id="moreBtn" hidden>Show more</button>
+    </div>
+    <p class="share"><button class="btn alt" id="shareBtn">🔗 Copy share link</button></p>
+  </section>
+</main>
+
+<footer class="foot">Built with vanilla JavaScript & the public GitHub API · not affiliated with GitHub</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
